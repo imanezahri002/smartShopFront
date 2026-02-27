@@ -1,53 +1,129 @@
-# Getting Started with Create React App
+# SmartShop - Application de Gestion Commerciale
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Application web React pour la gestion de produits, clients, commandes et paiements.
 
-## Available Scripts
+## 🚀 Fonctionnalités
 
-In the project directory, you can run:
+- **Gestion des produits** : CRUD complet avec support du soft delete
+- **Gestion des clients** : Système de fidélité avec badges (BRONZE, SILVER, GOLD, PLATINUM)
+- **Gestion des commandes** : Commandes multi-produits avec remises automatiques
+- **Gestion des paiements** : Paiements multiples (Espèces, Carte, Chèque, Virement)
+- **Système de promotions** : Codes promo avec validation PROMO-XXXX
+- **Calculs automatiques** : TVA 20%, remises fidélité, totaux TTC
 
-### `npm start`
+## 📋 Prérequis
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Node.js (v14 ou supérieur)
+- npm ou yarn
+- API Backend Paylo/SmartShop fonctionnant sur `http://localhost:8080`
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🔧 Installation
 
-### `npm test`
+```bash
+# Cloner le projet
+git clone <repository-url>
+cd smartshop
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+# Installer les dépendances
+npm install
 
-### `npm run build`
+# Configurer l'environnement
+# Vérifier le fichier .env pour l'URL de l'API
+REACT_APP_API_BASE_URL=http://localhost:8080
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🏃 Démarrage
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+# Mode développement
+npm start
+# Ouvre http://localhost:3000
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# Build production
+npm run build
 
-### `npm run eject`
+# Tests (à venir)
+npm test
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 📁 Structure du projet
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+src/
+├── components/        # Composants réutilisables
+│   ├── Table.js      # Table de données
+│   ├── Pagination.js # Navigation entre pages
+│   ├── SearchBar.js  # Barre de recherche
+│   ├── Loading.js    # Spinner de chargement
+│   ├── Notification.js # Notifications toast
+│   └── Layout.js     # Layout principal avec navigation
+├── pages/            # Pages de l'application
+│   ├── Dashboard.js  # Tableau de bord
+│   ├── Login.js / Register.js  # Authentification
+│   ├── ProductsPage.js / ProductNew.js / ProductEdit.js
+│   ├── ClientsPage.js / ClientNew.js / ClientDetail.js / ClientEdit.js
+│   └── OrdersPage.js / OrderNew.js / OrderDetail.js
+├── services/         # Appels API
+│   ├── api.js        # Configuration Axios
+│   ├── authService.js
+│   ├── productService.js
+│   ├── clientService.js
+│   ├── orderService.js
+│   └── paymentService.js
+├── state/            # Gestion d'état (Context API)
+│   ├── AuthContext.js  # Authentification
+│   └── AppContext.js   # Notifications, Cart
+├── utils/            # Fonctions utilitaires
+│   ├── calculations.js  # Calculs financiers
+│   ├── validations.js   # Validations métier
+│   └── errorHandler.js  # Gestion erreurs
+└── App.js            # Configuration routing
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🔐 Authentification
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+L'application utilise JWT stocké dans localStorage. Après connexion :
+- Le token est automatiquement ajouté aux requêtes API
+- Redirection automatique vers `/login` si token invalide/expiré
 
-## Learn More
+## 💼 Règles métier
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- **TVA** : 20% sur tous les produits
+- **Paiement espèces** : Limite de 20 000 DH
+- **Codes promo** : Format obligatoire `PROMO-XXXX` (4 caractères alphanumériques)
+- **Remises fidélité** :
+  - BRONZE : 0%
+  - SILVER : 5%
+  - GOLD : 10%
+  - PLATINUM : 15%
+- **Confirmation commande** : Uniquement si `remainingAmount = 0`
+- **Annulation commande** : Uniquement si statut `PENDING`
+- **Soft delete** : Les produits liés à des commandes ne sont pas supprimés physiquement
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🎨 Technologies utilisées
 
-### Code Splitting
+- **React 19.2.4** : Framework UI
+- **React Router DOM** : Navigation
+- **Axios** : Client HTTP
+- **Context API** : Gestion d'état
+- **CSS3** : Styling (pas de framework CSS)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 📝 Prochaines étapes
+
+- [ ] Tests unitaires avec Jasmine
+- [ ] Tests E2E
+- [ ] Internationalisation (i18n)
+- [ ] Optimisation performance
+- [ ] Mode sombre
+- [ ] Export PDF/Excel des données
+
+## 👥 Auteurs
+
+Développé selon le cahier des charges Paylo/SmartShop.
+
+## 📄 Licence
+
+Propriétaire - Tous droits réservés
 
 ### Analyzing the Bundle Size
 

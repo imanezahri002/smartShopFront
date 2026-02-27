@@ -1,0 +1,831 @@
+{
+	"info": {
+		"_postman_id": "paylo-api-collection-v2",
+		"name": "Paylo API",
+		"description": "Collection complète des endpoints de l'API Paylo avec gestion des clients, produits, commandes, paiements et codes promo",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "paylo-v1"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"password123\",\n  \"role\": \"CLIENT\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					}
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Connexion avec username et password. Retourne un token à utiliser dans les autres requêtes."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints d'authentification - Login pour obtenir un token"
+		},
+		{
+			"name": "👥 Clients",
+			"item": [
+				{
+					"name": "Register Client",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"client1\",\n  \"password\": \"password123\",\n  \"email\": \"client1@example.com\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/clients/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"clients",
+								"register"
+							]
+						},
+						"description": "Inscription d'un nouveau client avec création automatique du User associé"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Clients",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/clients",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"clients"
+							]
+						},
+						"description": "Récupère la liste de tous les clients (Admin uniquement)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Client By ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token requis"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/clients/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"clients",
+								"1"
+							]
+						},
+						"description": "Récupère les détails d'un client par son ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Client Profile (Connected User)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{userToken}}",
+								"description": "Token du client connecté"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/clients/profile",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"clients",
+								"profile"
+							]
+						},
+						"description": "Récupère le profil du client connecté via son token"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Client",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"updated.client@example.com\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/clients/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"clients",
+								"1"
+							]
+						},
+						"description": "Mise à jour des informations d'un client (Admin uniquement)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Client",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/clients/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"clients",
+								"1"
+							]
+						},
+						"description": "Suppression d'un client (Admin uniquement)"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints de gestion des clients - CRUD complet avec profil utilisateur"
+		},
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "Create Product",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Laptop Dell XPS 15\",\n  \"description\": \"Ordinateur portable haute performance\",\n  \"unitPrice\": 15000.00,\n  \"availableStock\": 50,\n  \"category\": \"ELECTRONICS\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/products",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"products"
+							]
+						},
+						"description": "Création d'un nouveau produit (Admin uniquement)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/products",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"products"
+							]
+						},
+						"description": "Récupère la liste de tous les produits (Public)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Product By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/products/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1"
+							]
+						},
+						"description": "Récupère les détails d'un produit par son ID (Public)"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Product",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Laptop Dell XPS 15 Updated\",\n  \"description\": \"Ordinateur portable haute performance - Prix réduit\",\n  \"unitPrice\": 13500.00,\n  \"availableStock\": 45,\n  \"category\": \"ELECTRONICS\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/products/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1"
+							]
+						},
+						"description": "Mise à jour d'un produit (Admin uniquement)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Product",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/products/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"products",
+								"1"
+							]
+						},
+						"description": "Suppression d'un produit (Admin uniquement)"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints de gestion des produits - CRUD complet"
+		},
+		{
+			"name": "Promo Codes",
+			"item": [
+				{
+					"name": "Create Promo Code",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"PROMO-A1B2\",\n  \"discountPercentage\": 15.0,\n  \"active\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/promo-codes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"promo-codes"
+							]
+						},
+						"description": "Création d'un code promo au format PROMO-XXXX. Si uniqueUsage=true, le code ne peut être utilisé qu'une fois."
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Promo Codes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/promo-codes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"promo-codes"
+							]
+						},
+						"description": "Récupère la liste de tous les codes promo (Admin uniquement)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Promo Code By ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/promo-codes/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"promo-codes",
+								"1"
+							]
+						},
+						"description": "Récupère les détails d'un code promo par son ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Promo Code",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"PROMO-A1B2\",\n  \"discountPercentage\": 20.0,\n  \"active\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/promo-codes/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"promo-codes",
+								"1"
+							]
+						},
+						"description": "Mise à jour d'un code promo (Admin uniquement)"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Promo Code",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/promo-codes/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"promo-codes",
+								"1"
+							]
+						},
+						"description": "Suppression d'un code promo (Admin uniquement)"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints de gestion des codes promo - Format strict PROMO-XXXX avec usage unique possible"
+		},
+		{
+			"name": "Orders",
+			"item": [
+				{
+					"name": "Create Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"clientId\": 1,\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"productId\": 2,\n      \"quantity\": 1\n    }\n  ],\n  \"promoCode\": \"PROMO-A1B2\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/orders",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"orders"
+							]
+						},
+						"description": "Création d'une commande avec calculs automatiques : subtotal, remises (badge + promo), TVA 20%, total, remainingAmount initialisé au total"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order By ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1"
+							]
+						},
+						"description": "Récupère les détails d'une commande par son ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Order",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"clientId\": 1,\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 3\n    }\n  ],\n  \"promoCode\": null\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1"
+							]
+						},
+						"description": "Mise à jour d'une commande (restaure l'ancien stock puis applique les nouveaux calculs)"
+					},
+					"response": []
+				},
+				{
+					"name": "Confirm Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/1/confirm",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1",
+								"confirm"
+							]
+						},
+						"description": "Confirme une commande (requiert remainingAmount = 0). Met à jour totalOrders et totalSpent du client, recalcule le tier de fidélité."
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Order (PENDING only)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/1/cancel",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1",
+								"cancel"
+							]
+						},
+						"description": "Annule une commande en statut PENDING uniquement. Restaure le stock des produits."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Order",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"1"
+							]
+						},
+						"description": "Suppression d'une commande (restaure le stock des produits)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Orders By Client ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/client/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"client",
+								"1"
+							]
+						},
+						"description": "Récupère toutes les commandes d'un client par son ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Orders By Client Email",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/client/email/client1@example.com",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"client",
+								"email",
+								"client1@example.com"
+							]
+						},
+						"description": "Récupère toutes les commandes d'un client par son email"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints de gestion des commandes - CRUD complet avec calculs automatiques (TVA 20%, remises badge et promo, remainingAmount)"
+		},
+		{
+			"name": "Payments",
+			"item": [
+				{
+					"name": "Create Payment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "{{adminToken}}",
+								"description": "Token admin requis"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderId\": 1,\n  \"amount\": 5000.00,\n  \"paymentType\": \"CASH\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/payments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"payments"
+							]
+						},
+						"description": "Création d'un paiement pour une commande. Décrémente remainingAmount. Si remainingAmount = 0, passe la commande en CONFIRMED. Valide que le montant ne dépasse pas le restant."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints de gestion des paiements - Création avec gestion automatique de remainingAmount"
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string",
+			"description": "URL de base de l'API Paylo"
+		},
+		{
+			"key": "adminToken",
+			"value": "",
+			"type": "string",
+			"description": "Token d'authentification admin (à remplir après login)"
+		},
+		{
+			"key": "userToken",
+			"value": "",
+			"type": "string",
+			"description": "Token d'authentification client (à remplir après login client)"
+		}
+	]
+}
